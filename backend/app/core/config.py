@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     app_env: str = "development"
     port: int = 8000
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "https://vyapar-agent-ai-eight.vercel.app,http://localhost:5173"
 
     supabase_url: str = ""
     supabase_anon_key: str = ""

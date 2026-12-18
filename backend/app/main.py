@@ -22,14 +22,23 @@ app = FastAPI(
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
-origins = [origin.strip() for origin in settings.cors_origins.split(",") if origin.strip()]
+REQUIRED_ORIGINS = [
+    "https://vyapar-agent-ai-eight.vercel.app",
+    "http://localhost:5173",
+]
+env_origins = [
+    origin.strip().rstrip("/")
+    for origin in settings.cors_origins.split(",")
+    if origin.strip() and origin.strip() != "*"
+]
+origins = list(dict.fromkeys([*REQUIRED_ORIGINS, *env_origins]))
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "X-Business-ID"],
 )
 
 
