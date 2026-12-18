@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #14532D;
+  --color-background: #F8F9F5;
+  --color-surface: #FFFFFF;
+  --color-accent: #F59E0B;
+  --color-text: #18221B;
+  --color-border: #E2E8E0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+}

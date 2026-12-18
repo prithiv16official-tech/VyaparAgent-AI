@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: vyaparagent-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ADAPTION_API_KEY
+        sync: false
+      - key: ADAPTION_MODEL
+        value: qwen3.5-397b
+      - key: CORS_ORIGINS
+        sync: false
